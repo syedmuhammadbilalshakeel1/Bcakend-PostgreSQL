@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { prisma } from "./config/prisma";
+import authRoutes from "./modules/auth/auth.routes";
 
 dotenv.config();
 
@@ -10,14 +10,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/", async (req, res) => {
-  const usersCount = await prisma.user.count();
-
-  res.json({
-    message: "API is running...",
-    users: usersCount,
-  });
+app.get("/", (req, res) => {
+  res.json({ message: "API is running..." });
 });
+
+// ✅ auth routes
+app.use("/api/auth", authRoutes);
 
 const PORT = process.env.PORT || 5000;
 
